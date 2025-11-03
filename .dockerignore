@@ -1,0 +1,8 @@
+# Ignore build and IDE artifacts
+/target
+/.git
+/.idea
+/.vscode
+*.iml
+**/*.log
+**/.DS_Store

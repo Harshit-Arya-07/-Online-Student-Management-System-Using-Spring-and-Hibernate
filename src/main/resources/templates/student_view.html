@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Details</title>
+</head>
+<body>
+<nav>
+  <a href="/">Home</a>
+  <a href="/students">Students</a>
+  <a href="/courses">Courses</a>
+  <a href="/payments">Payments</a>
+</nav>
+<h2>Student Details</h2>
+<div>
+  <p><strong>ID:</strong> <span th:text="${student.studentId}">1</span></p>
+  <p><strong>Name:</strong> <span th:text="${student.name}">Alice</span></p>
+  <p><strong>Course:</strong> <span th:text="${student.course != null ? student.course.courseName : '-'}">-</span></p>
+  <p><strong>Balance:</strong> <span th:text="${student.balance}">0.00</span></p>
+</div>
+<h3>Update Name</h3>
+<form th:action="@{'/students/' + ${student.studentId} + '/updateName'}" method="post">
+  <input name="name" th:value="${student.name}" />
+  <button type="submit">Save</button>
+</form>
+<h3>Assign Course</h3>
+<form th:action="@{'/students/' + ${student.studentId} + '/assignCourse'}" method="post">
+  <select name="courseId">
+    <option th:each="c : ${courses}" th:value="${c.courseId}" th:selected="${student.course != null and c.courseId == student.course.courseId}" th:text="${c.courseName}">Course</option>
+  </select>
+  <button type="submit">Assign</button>
+</form>
+<h3>Payments</h3>
+<form th:action="@{'/payments/pay'}" method="post">
+  <input type="hidden" name="studentId" th:value="${student.studentId}" />
+  <input name="amount" type="number" step="0.01" placeholder="Amount" required />
+  <button type="submit">Pay</button>
+</form>
+<form th:action="@{'/payments/refund'}" method="post">
+  <input type="hidden" name="studentId" th:value="${student.studentId}" />
+  <input name="amount" type="number" step="0.01" placeholder="Amount" required />
+  <button type="submit">Refund</button>
+</form>
+</body>
+</html>

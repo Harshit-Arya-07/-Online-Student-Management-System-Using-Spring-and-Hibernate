@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Management</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    nav a { margin-right: 1rem; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #ddd; padding: 8px; }
+    th { background: #f0f0f0; }
+    form.inline { display: inline; }
+    input, select { padding: 4px 6px; }
+    .section { margin-top: 2rem; }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="/">Home</a>
+  <a href="/students">Students</a>
+  <a href="/courses">Courses</a>
+  <a href="/payments">Payments</a>
+</nav>
+<h1>Online Student Management System</h1>
+<p>Use the navigation to manage students, courses, and payments.</p>
+<div class="section">
+  <h3>Quick Links</h3>
+  <ul>
+    <li><a href="/students">Manage Students</a></li>
+    <li><a href="/courses">Manage Courses</a></li>
+    <li><a href="/payments">View Payments</a></li>
+  </ul>
+</div>
+</body>
+</html>

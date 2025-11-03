@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Payments</title>
+</head>
+<body>
+<nav>
+  <a href="/">Home</a>
+  <a href="/students">Students</a>
+  <a href="/courses">Courses</a>
+  <a href="/payments">Payments</a>
+</nav>
+<h2>Payments</h2>
+<table>
+  <thead><tr><th>ID</th><th>Student ID</th><th>Amount</th><th>Date</th></tr></thead>
+  <tbody>
+  <tr th:each="p : ${payments}">
+    <td th:text="${p.paymentId}">1</td>
+    <td th:text="${p.student.studentId}">1</td>
+    <td th:text="${p.amount}">100.00</td>
+    <td th:text="${#temporals.format(p.date, 'yyyy-MM-dd HH:mm')}">2025-01-01</td>
+  </tr>
+  </tbody>
+</table>
+</body>
+</html>

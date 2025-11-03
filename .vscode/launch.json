@@ -1,0 +1,57 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Attach to Web (H2 via script)",
+      "request": "attach",
+      "hostName": "localhost",
+      "port": 5005,
+      "preLaunchTask": "dev: run web-h2 (debug)"
+    },
+    {
+      "type": "java",
+      "name": "Run Web UI (H2)",
+      "request": "launch",
+      "mainClass": "com.example.studentmgmt.WebServer",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PORT": "8080",
+        "DB_URL": "jdbc:h2:mem:studentdb;DB_CLOSE_DELAY=-1;MODE=MySQL",
+        "DB_USERNAME": "sa",
+        "DB_PASSWORD": "",
+        "HIBERNATE_DDL_AUTO": "update",
+        "HIBERNATE_SHOW_SQL": "true"
+      }
+    },
+    {
+      "type": "java",
+      "name": "Run Web UI (MySQL)",
+      "request": "launch",
+      "mainClass": "com.example.studentmgmt.WebServer",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PORT": "8080",
+        "DB_URL": "jdbc:mysql://localhost:3306/studentdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC",
+        "DB_USERNAME": "app",
+        "DB_PASSWORD": "apppwd",
+        "HIBERNATE_DDL_AUTO": "update",
+        "HIBERNATE_SHOW_SQL": "true"
+      }
+    },
+    {
+      "type": "java",
+      "name": "Run Console (H2)",
+      "request": "launch",
+      "mainClass": "com.example.studentmgmt.MainApp",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "DB_URL": "jdbc:h2:mem:studentdb;DB_CLOSE_DELAY=-1;MODE=MySQL",
+        "DB_USERNAME": "sa",
+        "DB_PASSWORD": "",
+        "HIBERNATE_DDL_AUTO": "update",
+        "HIBERNATE_SHOW_SQL": "true"
+      }
+    }
+  ]
+}

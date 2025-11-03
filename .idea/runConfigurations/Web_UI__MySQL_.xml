@@ -1,0 +1,18 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Web UI (MySQL)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.example.studentmgmt.WebServer" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <envs>
+      <env name="PORT" value="8080" />
+      <env name="DB_URL" value="jdbc:mysql://localhost:3306/studentdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC" />
+      <env name="DB_USERNAME" value="app" />
+      <env name="DB_PASSWORD" value="apppwd" />
+      <env name="HIBERNATE_DDL_AUTO" value="update" />
+      <env name="HIBERNATE_SHOW_SQL" value="true" />
+    </envs>
+    <module name="student-mgmt" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

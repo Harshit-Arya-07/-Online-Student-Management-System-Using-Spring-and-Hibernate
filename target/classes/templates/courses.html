@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Courses</title>
+  <link rel="stylesheet" href="/" th:href="@{/styles.css}" />
+</head>
+<body>
+<nav>
+  <a href="/">Home</a>
+  <a href="/students">Students</a>
+  <a href="/courses">Courses</a>
+  <a href="/payments">Payments</a>
+</nav>
+<h2>Courses</h2>
+<form method="post" action="/courses">
+  <input name="courseName" placeholder="Course name" required />
+  <input name="duration" type="number" placeholder="Duration" min="1" required />
+  <button type="submit">Add</button>
+</form>
+<table>
+  <thead><tr><th>ID</th><th>Name</th><th>Duration</th><th>Actions</th></tr></thead>
+  <tbody>
+  <tr th:each="c : ${courses}">
+    <td th:text="${c.courseId}">1</td>
+    <td>
+      <form class="inline" th:action="@{'/courses/' + ${c.courseId} + '/update'}" method="post">
+        <input name="courseName" th:value="${c.courseName}" />
+        <input name="duration" type="number" th:value="${c.duration}" />
+        <button type="submit">Update</button>
+      </form>
+    </td>
+    <td th:text="${c.duration}">10</td>
+    <td>
+      <form class="inline" th:action="@{'/courses/' + ${c.courseId} + '/delete'}" method="post">
+        <button type="submit" onclick="return confirm('Delete course?')">Delete</button>
+      </form>
+    </td>
+  </tr>
+  </tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Web UI (H2)" type="Application" factoryName="Application">
+    <envs>
+      <env name="PORT" value="8080" />
+      <env name="DB_URL" value="jdbc:h2:mem:studentdb;DB_CLOSE_DELAY=-1;MODE=MySQL" />
+      <env name="DB_USERNAME" value="sa" />
+      <env name="DB_PASSWORD" value="" />
+      <env name="HIBERNATE_DDL_AUTO" value="update" />
+      <env name="HIBERNATE_SHOW_SQL" value="true" />
+    </envs>
+    <option name="MAIN_CLASS_NAME" value="com.example.studentmgmt.WebServer" />
+    <module name="student-mgmt" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
